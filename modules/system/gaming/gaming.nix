@@ -37,8 +37,6 @@
       boot.extraModulePackages = [ config.boot.kernelPackages.hid-tmff2 ];
       boot.kernelModules = [ "hid-tmff-new" ];
       boot.blacklistedKernelModules = [ "hid-thrustmaster" ];
-      boot.kernelModules = [ "hid-tmff-new" ];
-      boot.blacklistedKernelModules = [ "hid-thrustmaster" ];
       boot.extraModprobeConfig = ''
         options hid-tmff-new open_mode=0
       '';
