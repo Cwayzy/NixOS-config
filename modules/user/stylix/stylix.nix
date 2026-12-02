@@ -33,6 +33,7 @@
       rofi.enable = false;
       mako.enable = false;
       kde.enable = false;
+      neovim.enable = false;
       };
       overlays.enable = false;
 

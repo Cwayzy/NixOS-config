@@ -22,15 +22,15 @@
     xdg.configFile."nvim".source =
       config.lib.file.mkOutOfStoreSymlink nvimDir;
 
-    # Seed LazyVim into the repo dir only if it doesn't have a config yet
-    home.activation.seedLazyVim =
-      lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        if [ ! -e "${nvimDir}/init.lua" ]; then
-          run mkdir -p "${nvimDir}"
-          run cp -r --no-preserve=mode,ownership \
-            "${inputs.lazyvim-starter}/." "${nvimDir}/"
-          run rm -rf "${nvimDir}/.git"
-        fi
-      '';
+    # # Seed LazyVim into the repo dir only if it doesn't have a config yet
+    # home.activation.seedLazyVim =
+    #   lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    #     if [ ! -e "${nvimDir}/init.lua" ]; then
+    #       run mkdir -p "${nvimDir}"
+    #       run cp -r --no-preserve=mode,ownership \
+    #         "${inputs.lazyvim-starter}/." "${nvimDir}/"
+    #       run rm -rf "${nvimDir}/.git"
+    #     fi
+    #   '';
   };
 }

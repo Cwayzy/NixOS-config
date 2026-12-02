@@ -116,9 +116,10 @@ in
     home-manager.users.${username} = { lib, pkgs, ... }: {
       imports = with self.modules.homeManager; [
         bash
+        davinci-resolve
         term-apps
         kitty
-        nvim
+        # nvim
         mimeapps
         fastfetch
         stylix
@@ -128,7 +129,7 @@ in
         music
         easyeffects
 
-        hypridle   # C-HP keeps hypridle on; C-PC leaves it out
+        hypridle
 
         mount-home-link
         mount-mods-link
