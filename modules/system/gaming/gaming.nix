@@ -30,12 +30,18 @@
         src = inputs.multishift;
         build-system = [ pkgs.python3Packages.setuptools ];
         dependencies = with pkgs.python3Packages; [ evdev hidapi ];
+        meta.mainProgram = "hid-velocityone-multi-shift";
       };
     in
     {
       boot.extraModulePackages = [ config.boot.kernelPackages.hid-tmff2 ];
       boot.kernelModules = [ "hid-tmff-new" ];
       boot.blacklistedKernelModules = [ "hid-thrustmaster" ];
+      boot.kernelModules = [ "hid-tmff-new" ];
+      boot.blacklistedKernelModules = [ "hid-thrustmaster" ];
+      boot.extraModprobeConfig = ''
+        options hid-tmff-new open_mode=0
+      '';
 
       services.udev.packages = [ pkgs.oversteer ];
       environment.systemPackages = [ pkgs.oversteer ];
