@@ -1,6 +1,6 @@
 {
   flake.modules.homeManager.davinci-resolve = { pkgs, ... }: {
-    home.packages = [ pkgs.davinci-resolve ];
+    home.packages = [ pkgs.davinci-resolve-studio ];
     home.file.".local/share/DaVinciResolve/.keep".text = "";
   };
 

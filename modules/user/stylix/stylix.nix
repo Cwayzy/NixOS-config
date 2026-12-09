@@ -9,10 +9,10 @@
         base00 = "151515"; # main background (wallpaper bg)
         base01 = "1c1c1c"; # panels, status bars
         base02 = "262626"; # selection, raised surfaces (wallpaper snowflake fill)
-        base03 = "3e3e3e"; # comments, borders (wallpaper outlines)
+        base03 = "6e6e6e"; # comments, borders (wallpaper outlines)
 
         # foregrounds
-        base04 = "7a7a7a"; # dim text
+        base04 = "8a8a8a"; # dim text
         base05 = "b4b4b4"; # main text
         base06 = "c8c8c8";
         base07 = "dcdcdc";

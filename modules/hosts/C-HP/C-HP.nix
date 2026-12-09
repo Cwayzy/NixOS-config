@@ -146,6 +146,7 @@ in
 
       home.packages = with pkgs; [
         ytdownloader
+        openswitcher
         filezilla
         gimp
         audacity
