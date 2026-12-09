@@ -21,6 +21,8 @@ in
       mount-tesk
       mount-backup
 
+      nvidia
+      virtualisation
       usb
       security
       audio
@@ -93,10 +95,9 @@ in
 
     system.stateVersion = "26.05";
 
-    # ---- home-manager (was hosts/C-PC/home.nix) ----
     home-manager.users.${username} = { lib, pkgs, ... }: {
       imports = with self.modules.homeManager; [
-        shell
+        bash
         term-apps
         kitty
         mimeapps
@@ -121,6 +122,7 @@ in
 
       home.packages = with pkgs; [
         ytdownloader
+        audacity
         filezilla
         thonny
         bootstrap-studio

@@ -7,7 +7,20 @@
       dedicatedServer.openFirewall = true;
       localNetworkGameTransfers.openFirewall = true;
       gamescopeSession.enable = true;
-      extraCompatPackages = [ pkgs.proton-ge-bin ];
+      # extraCompatPackages = [ pkgs.proton-ge-bin ];
+      extraCompatPackages = [
+        pkgs.proton-ge-bin   # latest from nixpkgs
+        (pkgs.proton-ge-bin.overrideAttrs (old: rec {
+          version = "GE-Proton9-20";
+          toolName = "GE-Proton9-20";
+          steamDisplayName = "GE-Proton9-20";
+          src = pkgs.fetchzip {
+            url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${version}/${version}.tar.gz";
+            hash = "sha256-1twCv81KO1fcRcIb4H7VtAjtcKrX+DymsYdf885eOWo=";
+          };
+        }))
+      ];
+
       protontricks.enable = true;
     };
 
@@ -30,12 +43,16 @@
         src = inputs.multishift;
         build-system = [ pkgs.python3Packages.setuptools ];
         dependencies = with pkgs.python3Packages; [ evdev hidapi ];
+        meta.mainProgram = "hid-velocityone-multi-shift";
       };
     in
     {
       boot.extraModulePackages = [ config.boot.kernelPackages.hid-tmff2 ];
       boot.kernelModules = [ "hid-tmff-new" ];
       boot.blacklistedKernelModules = [ "hid-thrustmaster" ];
+      boot.extraModprobeConfig = ''
+        options hid-tmff-new open_mode=0
+      '';
 
       services.udev.packages = [ pkgs.oversteer ];
       environment.systemPackages = [ pkgs.oversteer ];

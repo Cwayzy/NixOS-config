@@ -126,8 +126,8 @@ hl.bind(mod .. " + code:122", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_S
 hl.bind(mod .. " + code:123", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 
 -- GLOBAL BINDS --
-hl.bind("code:90", hl.dsp.global("discord:discord-toggle-mute"))
-hl.bind("code:91", hl.dsp.global("discord:discord-toggle-go-live-streaming"))
+-- hl.bind("code:90", hl.dsp.global("discord:discord-toggle-mute"))
+-- hl.bind("code:91", hl.dsp.global("discord:discord-toggle-go-live-streaming"))
   '';
   autoLoad = true;
 }

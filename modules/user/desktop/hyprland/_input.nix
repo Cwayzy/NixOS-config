@@ -31,6 +31,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_THEME", "Adwaita")
 
 hl.config({ xwayland = { force_zero_scaling = true } })
+hl.config({ cursor = { no_hardware_cursors = 1 } })
   '';
   autoLoad = true;
 }
