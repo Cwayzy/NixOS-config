@@ -122,6 +122,7 @@ in
 
       home.packages = with pkgs; [
         ytdownloader
+        audacity
         filezilla
         thonny
         bootstrap-studio
